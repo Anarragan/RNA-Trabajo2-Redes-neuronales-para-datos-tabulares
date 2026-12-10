@@ -20,7 +20,7 @@ from Parte_1.red_neuronal import cargar_red
 from Parte_1.scorecard_red_neuronal import logits, puntos_por_variable   
 
 REPORTE_URL = "https://anarragan.github.io/RNA-Informe-blog/blog-2/index.html" 
-VIDEO_URL = ""     # pegar aquí el enlace del video promocional
+VIDEO_URL = "https://www.youtube.com/watch?v=s9hygc3G09k"
 
 PROPOSITOS = {"debt_consolidation": "Consolidar deudas", "credit_card": "Pagar tarjeta de crédito",
               "home_improvement": "Mejoras del hogar", "small_business": "Negocio propio", "car": "Vehículo",
@@ -64,7 +64,10 @@ st.write(f"Una red neuronal entrenada con créditos de Lending Club (2007-2015) 
 with st.sidebar:
     st.header("Enlaces")
     for nombre, url in (("Reporte técnico", REPORTE_URL), ("Video promocional", VIDEO_URL)):
-        st.link_button(nombre, url) if url else st.caption(f"{nombre}: pendiente")
+        if url:
+            st.link_button(nombre, url)
+        else:
+            st.caption(f"{nombre}: pendiente")
 
 # 1. Formulario -------------------------------------------------------------------------------------------
 with st.form("solicitud"):
