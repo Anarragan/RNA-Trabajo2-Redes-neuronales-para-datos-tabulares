@@ -30,10 +30,9 @@ cd ..
 streamlit run app.py       # desde la raíz del repositorio; abre http://localhost:8501
 ```
 
-Carga `Parte_1/modelos/scorecard.joblib`, `red_neuronal.pt` y `Parte_2/modelos/red_neuronal_lgd.pt`: no reentrena ni usa internet. 
-Entrega puntaje, PD, LGD, Pérdida Esperada $\mathbb{E}[L]$, percentil frente a la población histórica y un simulador "What-If" de cambios. 
+Carga `Parte_1/modelos/scorecard.joblib` y `red_neuronal.pt` (ya en el repositorio): no reentrena ni usa internet. 
+Entrega puntaje, PD, percentil frente a la población histórica y un simulador de cambios. Incluye enlaces al reporte técnico y al video promocional en la barra lateral. 
 Para cambiar la scorecard: `python main.py scorecard --base 600 --odds 5 --pdo 20` y reiniciar la app. 
-Los enlaces al reporte y al video se pegan en `REPORTE_URL` y `VIDEO_URL` al inicio de `app.py`.
 
 **Despliegue gratis (Streamlit Community Cloud):** subir el repositorio a GitHub, entrar a share.streamlit.io, 
 *Create app* → elegir repositorio y rama, *Main file path* = `app.py`, Python 3.12 en *Advanced settings* → Deploy. 

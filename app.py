@@ -27,8 +27,8 @@ from Parte_1.red_neuronal import cargar_red as cargar_red_pd
 from Parte_1.scorecard_red_neuronal import logits, puntos_por_variable
 from Parte_2.red_neuronal_lgd import cargar_red_lgd, predecir_lgd
 
-REPORTE_URL = "https://anarragan.github.io/RNA-Informe-blog/blog-2/index.html"
-VIDEO_URL = ""  # Enlace al video promocional una vez publicado
+REPORTE_URL = "https://anarragan.github.io/RNA-Informe-blog/blog-2/index.html" 
+VIDEO_URL = "https://www.youtube.com/watch?v=s9hygc3G09k"
 
 PROPOSITOS = {
     "debt_consolidation": "Consolidar deudas",
@@ -138,16 +138,12 @@ st.write(
 
 # ----------------------------- BARRA LATERAL (SIDEBAR) -----------------------------
 with st.sidebar:
-    st.header("Documentación y Enlaces")
-    if REPORTE_URL:
-        st.link_button("Reporte Técnico (Blog)", REPORTE_URL)
-    else:
-        st.caption("Reporte técnico: pendiente de enlace")
-
-    if VIDEO_URL:
-        st.link_button("Video Promocional", VIDEO_URL)
-    else:
-        st.caption("Video promocional: pendiente de enlace")
+    st.header("Enlaces")
+    for nombre, url in (("Reporte técnico", REPORTE_URL), ("Video promocional", VIDEO_URL)):
+        if url:
+            st.link_button(nombre, url)
+        else:
+            st.caption(f"{nombre}: pendiente")
 
     st.divider()
     st.subheader("Modelos Desplegados")
